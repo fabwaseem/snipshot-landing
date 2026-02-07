@@ -1,45 +1,75 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import {
   Download as DownloadIcon,
   Package,
   FileArchive,
   CheckCircle,
   Monitor,
+  Shield,
+  Zap,
+  HardDrive,
+  ArrowRight,
+  ExternalLink,
+  Copy,
+  Check,
+  Apple,
+  Terminal,
 } from "lucide-react";
-import { useState } from "react";
 
 const downloads = [
   {
     name: "Installer",
-    description:
-      "Recommended for most users. Easy setup with automatic updates.",
+    description: "Recommended for most users. Easy setup with automatic updates and Start Menu integration.",
     icon: Package,
     filename: "snipshot-amd64-installer.exe",
     size: "~15 MB",
-    extension: ".exe",
+    recommended: true,
+    features: ["Auto-updates", "Start Menu", "Uninstaller included"],
   },
   {
     name: "Portable",
-    description: "No installation required. Run directly from any folder.",
+    description: "No installation required. Perfect for USB drives or restricted environments.",
     icon: FileArchive,
     filename: "snipshot.exe",
     size: "~10 MB",
-    extension: ".exe",
+    recommended: false,
+    features: ["No install needed", "Portable config", "Run anywhere"],
   },
+];
+
+const systemRequirements = [
+  { icon: Monitor, label: "Windows 10/11", description: "64-bit required" },
+  { icon: HardDrive, label: "50 MB", description: "Free disk space" },
+  { icon: Zap, label: "2 GB RAM", description: "Minimum recommended" },
+];
+
+const upcomingPlatforms = [
+  { name: "macOS", icon: Apple, status: "Coming Soon" },
+  { name: "Linux", icon: Terminal, status: "Planned" },
 ];
 
 export default function Download() {
   const [copied, setCopied] = useState<string | null>(null);
+  const [isWindows, setIsWindows] = useState(true);
+  const [downloadStarted, setDownloadStarted] = useState<string | null>(null);
 
-  // Replace with actual download URLs when available
+  useEffect(() => {
+    // Detect operating system
+    const userAgent = navigator.userAgent.toLowerCase();
+    setIsWindows(userAgent.includes("windows"));
+  }, []);
+
   const getDownloadUrl = (filename: string) => {
-    // This would typically point to your GitHub releases
     return `https://github.com/fabwaseem/snipshot/releases/latest/download/${filename}`;
   };
 
-  const handleDownload = (filename: string) => {
+  const handleDownload = (filename: string, name: string) => {
+    setDownloadStarted(name);
     window.open(getDownloadUrl(filename), "_blank");
+    setTimeout(() => setDownloadStarted(null), 3000);
   };
 
   const copyToClipboard = (text: string, name: string) => {
@@ -51,112 +81,245 @@ export default function Download() {
   return (
     <section
       id="download"
-      className="relative py-32 bg-gradient-to-b from-white via-indigo-50/30 to-white dark:from-zinc-900 dark:via-zinc-950 dark:to-zinc-900 overflow-hidden"
+      className="relative py-32 overflow-hidden"
     >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white via-zinc-50 to-white dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950" />
+      
+      {/* Grid Pattern */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-20">
-          <div className="inline-flex items-center space-x-2 px-5 py-2 bg-indigo-100 dark:bg-indigo-900/30 rounded-full text-indigo-700 dark:text-indigo-300 text-sm font-semibold mb-6 border border-indigo-200 dark:border-indigo-800">
-            <Monitor size={18} />
-            <span>Windows 10/11</span>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-100 dark:bg-emerald-900/30 rounded-full text-emerald-700 dark:text-emerald-300 text-sm font-semibold mb-6 border border-emerald-200 dark:border-emerald-800">
+            <Shield size={16} />
+            <span>100% Free & Open Source</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 tracking-tight">
-            Download Snipshot
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 dark:text-white mb-6 tracking-tight">
+            Download{" "}
+            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              Snipshot
+            </span>
           </h2>
-          <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Choose the version that works best for you. Both include all
-            features.
+          <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+            Choose the version that works best for your workflow. Both include all features.
           </p>
-        </div>
+
+          {/* Platform Detection Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 rounded-full text-sm"
+          >
+            <Monitor size={16} className={isWindows ? "text-emerald-500" : "text-amber-500"} />
+            <span className="text-zinc-700 dark:text-zinc-300">
+              {isWindows 
+                ? "Windows detected - You're all set!" 
+                : "Snipshot is currently Windows-only. Other platforms coming soon!"}
+            </span>
+          </motion.div>
+        </motion.div>
 
         {/* Download Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <div className="grid lg:grid-cols-2 gap-6 mb-16">
           {downloads.map((download, index) => (
-            <div
-              key={index}
-              className="group relative p-8 rounded-2xl bg-white dark:bg-zinc-800/50 border-2 border-zinc-200 dark:border-zinc-700 hover:border-indigo-500 dark:hover:border-indigo-400 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1"
+            <motion.div
+              key={download.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1 }}
+              className={`group relative p-8 rounded-3xl transition-all duration-500 ${
+                download.recommended
+                  ? "bg-gradient-to-b from-indigo-500/5 to-purple-500/5 dark:from-indigo-500/10 dark:to-purple-500/10 border-2 border-indigo-500/30 shadow-xl shadow-indigo-500/10"
+                  : "bg-white dark:bg-zinc-800/50 border-2 border-zinc-200 dark:border-zinc-700 hover:border-indigo-500/50"
+              }`}
             >
-              {/* Gradient Glow */}
-              <div className="absolute inset-0 rounded-2xl bg-indigo-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300 blur-xl -z-10"></div>
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex items-center space-x-4">
-                  <div className="w-14 h-14 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                    <download.icon className="w-7 h-7 text-white" size={28} />
+              {/* Recommended Badge */}
+              {download.recommended && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                  <div className="px-4 py-1.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full text-white text-sm font-semibold shadow-lg">
+                    Recommended
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                      {download.name}
-                    </h3>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                      {download.size}
-                    </p>
+                </div>
+              )}
+
+              <div className="flex items-start gap-5 mb-6">
+                <motion.div 
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  className={`w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ${
+                    download.recommended
+                      ? "bg-gradient-to-r from-indigo-500 to-purple-500"
+                      : "bg-zinc-100 dark:bg-zinc-700"
+                  }`}
+                >
+                  <download.icon className={`w-8 h-8 ${
+                    download.recommended ? "text-white" : "text-zinc-600 dark:text-zinc-300"
+                  }`} />
+                </motion.div>
+                <div className="flex-1">
+                  <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-1">
+                    {download.name}
+                  </h3>
+                  <div className="flex items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+                    <span className="font-medium">{download.size}</span>
+                    <span>•</span>
+                    <span>Windows 10/11</span>
                   </div>
                 </div>
               </div>
-              <p className="text-zinc-600 dark:text-zinc-400 mb-6">
+
+              <p className="text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
                 {download.description}
               </p>
-              <button
-                onClick={() => handleDownload(download.filename)}
-                className="w-full flex items-center justify-center space-x-2 px-6 py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
+
+              {/* Features */}
+              <div className="flex flex-wrap gap-2 mb-8">
+                {download.features.map((feature) => (
+                  <span
+                    key={feature}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-700/50 rounded-full text-sm text-zinc-600 dark:text-zinc-300"
+                  >
+                    <CheckCircle size={14} className="text-emerald-500" />
+                    {feature}
+                  </span>
+                ))}
+              </div>
+
+              {/* Download Button */}
+              <motion.button
+                onClick={() => handleDownload(download.filename, download.name)}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className={`w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold text-lg transition-all ${
+                  download.recommended
+                    ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/25 hover:shadow-xl hover:shadow-indigo-500/30"
+                    : "bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:opacity-90"
+                }`}
               >
-                <DownloadIcon size={20} />
-                <span>Download {download.name}</span>
-              </button>
+                {downloadStarted === download.name ? (
+                  <>
+                    <CheckCircle size={22} />
+                    <span>Download Started!</span>
+                  </>
+                ) : (
+                  <>
+                    <DownloadIcon size={22} />
+                    <span>Download {download.name}</span>
+                    <ArrowRight size={18} />
+                  </>
+                )}
+              </motion.button>
+
+              {/* Copy Link */}
               <button
-                onClick={() =>
-                  copyToClipboard(
-                    getDownloadUrl(download.filename),
-                    download.name
-                  )
-                }
-                className="mt-3 w-full text-sm text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                onClick={() => copyToClipboard(getDownloadUrl(download.filename), download.name)}
+                className="mt-4 w-full flex items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
               >
                 {copied === download.name ? (
-                  <span className="flex items-center justify-center space-x-2">
-                    <CheckCircle size={16} />
-                    <span>Copied!</span>
-                  </span>
+                  <>
+                    <Check size={16} className="text-emerald-500" />
+                    <span>Link copied!</span>
+                  </>
                 ) : (
-                  "Copy download link"
+                  <>
+                    <Copy size={16} />
+                    <span>Copy download link</span>
+                  </>
                 )}
               </button>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Additional Info */}
-        <div className="max-w-4xl mx-auto mt-16">
-          <div className="bg-indigo-50/50 dark:bg-indigo-900/10 rounded-2xl p-8 border border-indigo-200/50 dark:border-indigo-800/50 shadow-xl">
-            <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6">
-              Installation Instructions
-            </h3>
-            <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
-              <li className="flex items-start space-x-2">
-                <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Installer:</strong> Run the installer and follow the
-                  on-screen instructions. Snipshot will be added to your Start
-                  Menu.
-                </span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Portable:</strong> Download and extract to any folder.
-                  Run snipshot.exe directly - no installation needed.
-                </span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  Both versions require Windows 10 or later. No additional
-                  dependencies needed.
-                </span>
-              </li>
-            </ul>
+        {/* System Requirements */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16"
+        >
+          <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-6 text-center">
+            System Requirements
+          </h3>
+          <div className="grid sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+            {systemRequirements.map((req, index) => (
+              <motion.div
+                key={req.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="flex items-center gap-3 p-4 bg-white dark:bg-zinc-800/50 rounded-xl border border-zinc-200 dark:border-zinc-700"
+              >
+                <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-500/20 rounded-lg flex items-center justify-center">
+                  <req.icon className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+                </div>
+                <div>
+                  <div className="font-semibold text-zinc-900 dark:text-white text-sm">
+                    {req.label}
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                    {req.description}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </div>
+        </motion.div>
+
+        {/* Coming Soon */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-4">
+            More Platforms Coming Soon
+          </h3>
+          <div className="flex justify-center gap-4">
+            {upcomingPlatforms.map((platform) => (
+              <div
+                key={platform.name}
+                className="flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 rounded-full"
+              >
+                <platform.icon size={18} className="text-zinc-400" />
+                <span className="text-sm text-zinc-600 dark:text-zinc-400">{platform.name}</span>
+                <span className="text-xs px-2 py-0.5 bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 rounded-full font-medium">
+                  {platform.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* GitHub Link */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-12 text-center"
+        >
+          <a
+            href="https://github.com/fabwaseem/snipshot/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium transition-colors"
+          >
+            View all releases on GitHub
+            <ExternalLink size={16} />
+          </a>
+        </motion.div>
       </div>
     </section>
   );
