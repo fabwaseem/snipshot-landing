@@ -9,37 +9,25 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+const RELEASES_URL = "https://github.com/fabwaseem/snipshot-releases/releases/latest";
+
 const downloads = [
   {
-    name: "Installer",
+    name: "Windows installer",
     description:
-      "Recommended for most users. Easy setup with automatic updates.",
+      "Signed NSIS installer for Windows 10 and 11. After the first install, Snipshot updates itself.",
     icon: Package,
-    filename: "snipshot-amd64-installer.exe",
-    size: "~15 MB",
-    extension: ".exe",
-  },
-  {
-    name: "Portable",
-    description: "No installation required. Run directly from any folder.",
-    icon: FileArchive,
-    filename: "snipshot.exe",
-    size: "~10 MB",
-    extension: ".exe",
+    size: "~27 MB",
   },
 ];
 
 export default function Download() {
   const [copied, setCopied] = useState<string | null>(null);
 
-  // Replace with actual download URLs when available
-  const getDownloadUrl = (filename: string) => {
-    // This would typically point to your GitHub releases
-    return `https://github.com/fabwaseem/snipshot/releases/latest/download/${filename}`;
-  };
+  const getDownloadUrl = () => RELEASES_URL;
 
-  const handleDownload = (filename: string) => {
-    window.open(getDownloadUrl(filename), "_blank");
+  const handleDownload = () => {
+    window.open(RELEASES_URL, "_blank");
   };
 
   const copyToClipboard = (text: string, name: string) => {
@@ -64,13 +52,12 @@ export default function Download() {
             Download Snipshot
           </h2>
           <p className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Choose the version that works best for you. Both include all
-            features.
+            x
           </p>
         </div>
 
         {/* Download Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <div className="grid gap-8 max-w-md mx-auto mb-12">
           {downloads.map((download, index) => (
             <div
               key={index}
@@ -97,7 +84,7 @@ export default function Download() {
                 {download.description}
               </p>
               <button
-                onClick={() => handleDownload(download.filename)}
+                onClick={() => handleDownload()}
                 className="w-full flex items-center justify-center space-x-2 px-6 py-3.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"
               >
                 <DownloadIcon size={20} />
@@ -106,7 +93,7 @@ export default function Download() {
               <button
                 onClick={() =>
                   copyToClipboard(
-                    getDownloadUrl(download.filename),
+                    getDownloadUrl(),
                     download.name
                   )
                 }
@@ -134,25 +121,15 @@ export default function Download() {
             <ul className="space-y-2 text-zinc-600 dark:text-zinc-400">
               <li className="flex items-start space-x-2">
                 <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Installer:</strong> Run the installer and follow the
-                  on-screen instructions. Snipshot will be added to your Start
-                  Menu.
-                </span>
+                <span>Run the installer and follow the on-screen steps. Snipshot is added to your Start Menu.</span>
               </li>
               <li className="flex items-start space-x-2">
                 <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Portable:</strong> Download and extract to any folder.
-                  Run snipshot.exe directly - no installation needed.
-                </span>
+                <span>Windows may show a SmartScreen warning for a new build. Only install from the official releases page.</span>
               </li>
               <li className="flex items-start space-x-2">
                 <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-                <span>
-                  Both versions require Windows 10 or later. No additional
-                  dependencies needed.
-                </span>
+                <span>Requires Windows 10 or later. Captures are processed on your machine and are not uploaded.</span>
               </li>
             </ul>
           </div>

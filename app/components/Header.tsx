@@ -62,7 +62,7 @@ export default function Header() {
               Download
             </Link>
             <Link
-              href="https://github.com/fabwaseem/snipshot"
+              href="https://github.com/fabwaseem/snipshot-v2"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg flex items-center space-x-2 text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all font-medium"
@@ -105,7 +105,7 @@ export default function Header() {
               Download
             </Link>
             <Link
-              href="https://github.com/fabwaseem/snipshot"
+              href="https://github.com/fabwaseem/snipshot-v2"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center space-x-2 px-4 py-3 rounded-lg text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all font-medium"

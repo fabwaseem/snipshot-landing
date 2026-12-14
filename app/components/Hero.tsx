@@ -29,9 +29,7 @@ export default function Hero() {
 
             {/* Description */}
             <p className="text-xl sm:text-2xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light">
-              A lightweight, feature-rich screenshot application. Capture,
-              annotate, and export screenshots with a beautiful glassmorphism
-              UI.
+              x
             </p>
 
             {/* Stats */}
@@ -39,28 +37,28 @@ export default function Hero() {
               <div className="bg-indigo-50 dark:bg-indigo-900/20 backdrop-blur-md rounded-2xl px-6 py-4 border border-indigo-200 dark:border-indigo-800 shadow-lg">
                 <div className="flex items-center justify-center space-x-2 mb-1">
                   <Zap size={20} className="text-indigo-600 dark:text-indigo-400" />
-                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">90%</div>
+                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">6</div>
                 </div>
                 <div className="text-sm text-zinc-600 dark:text-zinc-400 font-medium">
-                  Smaller than Electron
+                  Mockup styles
                 </div>
               </div>
               <div className="bg-indigo-50 dark:bg-indigo-900/20 backdrop-blur-md rounded-2xl px-6 py-4 border border-indigo-200 dark:border-indigo-800 shadow-lg">
                 <div className="flex items-center justify-center space-x-2 mb-1">
                   <Lightbulb size={20} className="text-indigo-600 dark:text-indigo-400" />
-                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">~10MB</div>
+                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">3</div>
                 </div>
                 <div className="text-sm text-zinc-600 dark:text-zinc-400 font-medium">
-                  Download size
+                  Export formats
                 </div>
               </div>
               <div className="bg-indigo-50 dark:bg-indigo-900/20 backdrop-blur-md rounded-2xl px-6 py-4 border border-indigo-200 dark:border-indigo-800 shadow-lg">
                 <div className="flex items-center justify-center space-x-2 mb-1">
                   <Zap size={20} className="text-indigo-600 dark:text-indigo-400" />
-                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Native</div>
+                  <div className="text-3xl font-bold text-zinc-900 dark:text-zinc-100">Local</div>
                 </div>
                 <div className="text-sm text-zinc-600 dark:text-zinc-400 font-medium">
-                  Performance
+                  Captures never leave your PC
                 </div>
               </div>
             </div>
@@ -75,7 +73,7 @@ export default function Hero() {
                 <span>Download Now</span>
               </Link>
               <Link
-                href="https://github.com/fabwaseem/snipshot"
+                href="https://github.com/fabwaseem/snipshot-v2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center space-x-2 px-8 py-4 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded-xl border-2 border-zinc-300 dark:border-zinc-700 hover:border-indigo-600 dark:hover:border-indigo-400 transition-all font-semibold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95"

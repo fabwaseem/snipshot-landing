@@ -10,17 +10,17 @@ const footerLinks = {
   Resources: [
     {
       name: "GitHub",
-      href: "https://github.com/fabwaseem/snipshot",
+      href: "https://github.com/fabwaseem/snipshot-v2",
       external: true,
     },
     {
       name: "Documentation",
-      href: "https://github.com/fabwaseem/snipshot#readme",
+      href: "https://github.com/fabwaseem/snipshot-v2#readme",
       external: true,
     },
     {
       name: "Issues",
-      href: "https://github.com/fabwaseem/snipshot/issues",
+      href: "https://github.com/fabwaseem/snipshot-v2/issues",
       external: true,
     },
   ],
@@ -55,7 +55,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://github.com/fabwaseem/snipshot"
+                href="https://github.com/fabwaseem/snipshot-v2"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-all border border-white/10 hover:border-white/20"
@@ -108,12 +108,12 @@ export default function Footer() {
           <p className="text-zinc-500 text-sm mt-4 md:mt-0">
             Made with ❤️ by{" "}
             <a
-              href="https://github.com/fabwaseem"
+              href="https://fabwaseem.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors"
             >
-              fabwaseem
+              Waseem Anjum
             </a>
           </p>
         </div>

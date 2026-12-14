@@ -10,7 +10,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: "Snipshot - Modern Screenshot Tool for Windows",
-  description: "A lightweight, feature-rich screenshot application built with Wails. Capture, annotate, and export screenshots with a beautiful glassmorphism UI. 90% smaller than Electron (~10MB) with native performance.",
+  description: "A fast desktop screenshot studio for Windows. Capture a screen, region or window, frame it in a mockup, annotate it and export PNG, JPEG or WebP. Built with Tauri 2, open source and free.",
 };
 
 export default function RootLayout({

@@ -15,7 +15,7 @@ const features = [
     icon: Camera,
     title: "Multiple Capture Modes",
     description:
-      "Fullscreen, region selection, window capture, and customizable hotkey triggers for any scenario.",
+      "Fullscreen, region or window capture across multiple monitors, with configurable global hotkeys and a tray icon.",
     gradient: "from-indigo-500 to-blue-500",
   },
   {
@@ -43,7 +43,7 @@ const features = [
     icon: ImageIcon,
     title: "Background Options",
     description:
-      "Transparent, solid colors, 24+ gradient presets, or custom background images for perfect presentation.",
+      "Transparent, solid colors, gradients, catalog images, or looks pulled from the colors of your own screenshot.",
     gradient: "from-indigo-500 to-indigo-700",
   },
   {
@@ -71,7 +71,7 @@ const features = [
     icon: Download,
     title: "Multiple Export Formats",
     description:
-      "Export as PNG or JPEG with customizable quality and resolution settings for optimal file size.",
+      "Export as PNG, JPEG or WebP at 1x, 2x or 3x scale, copy to the clipboard, or quick-save to a folder.",
     gradient: "from-blue-500 to-indigo-600",
   },
 ];
